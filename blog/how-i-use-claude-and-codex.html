@@ -295,14 +295,15 @@
     </p>
 
     <p>
-      First, clean code is its own documentation. Given how much of your repository these models can hold in context,
-      they do not need comments, and they certainly do not need paragraphs in a markdown file explaining why some
-      function is implemented the way it is. They can just read it.
+      First, clean code reduces the need for documentation. Given how much of your repository these models can hold in
+      context, you do not need comments explaining what is already clear from the code, and you certainly do not need
+      paragraphs in a markdown file repeating what the code already says. Keep them for what the code cannot show on
+      its own, like intent and constraints, and delete them once they go out of date.
     </p>
 
     <p>
-      Second, that text is a bias vector. One stale or slightly wrong comment buried deep in the codebase is enough to
-      push the model toward a different decision, and you will not catch it while you are scrolling and clicking
+      Second, stale comments can mislead the model. If a comment no longer matches the code, the model may trust it
+      and make the wrong decision, and you will not catch it while you are scrolling and clicking
       <strong>(Recommended)</strong>.
     </p>
 
@@ -326,9 +327,10 @@
     </p>
 
     <p>
-      All three usually mean the same thing. The codebase is dirty. A messy repository forces the model to explore
-      more, think more, and resolve more ambiguity, and all of that is billed. You hit the limit sooner, and the
-      natural conclusion is that you need a bigger plan or more tokens. Often you just need a cleaner repository.
+      Any of these can have other causes, but when I see them I check the codebase first. Usually there are too many
+      unfinished changes, leftover files, or more complexity than the task needs, and all of it forces the model to
+      explore more and resolve more ambiguity. That is billed, so you hit the limit sooner, and the natural conclusion
+      is that you need a bigger plan. Often you just need a cleaner repository.
     </p>
 
     <h2>5. Use Git, properly</h2>
@@ -365,9 +367,9 @@ it to Claude.
 
 Don't be too fine grained. Only mention things that are important or are a
 real bug. The goal is to double check everything and speed up the process
-so we can publish to {target conference}. So be unbiased, don't
-overengineer, and bring up only the important and crucial things. If
-everything is correct, just respond with OK.
+so we reach {your goal}. So be unbiased, don't overengineer, and bring up
+only the important and crucial things. If everything is correct, just
+respond with OK.
 
 Don't change anything by yourself.
 
@@ -379,9 +381,9 @@ Here is Claude's output:
 </code></pre>
 
     <p>
-      The constraints in that prompt are doing most of the work. Asking for <code>OK</code> as a valid answer stops the
-      reviewer from inventing problems to look useful, and forbidding it from editing anything keeps the review a
-      review.
+      The constraints in that prompt are doing most of the work. Giving <code>OK</code> as a valid answer makes the
+      reviewer less likely to go looking for problems just because it feels like it has to find something, and
+      forbidding it from editing anything keeps the review a review.
     </p>
 
     <p>
@@ -404,9 +406,9 @@ Here is Claude's output:
     <h2>7. Start fresh sessions</h2>
 
     <p>
-      Last, and not the least, but actually the most important one. Use a fresh session as often as you can. These
-      models get noticeably worse somewhere past the 200k to 300k token mark, and by then you are usually arguing with
-      a version of the assistant that has been drifting for hours.
+      Last, and not the least, but actually the most important one. Use a fresh session as often as you can. In my
+      experience very long sessions eventually become less reliable. After enough back and forth, the model is carrying
+      around old assumptions and decisions that stopped mattering hours ago.
     </p>
 
     <p>
@@ -433,7 +435,7 @@ Here is Claude's output:
     <hr class="article-divider">
 
     <p class="post-note">
-      Written in the time of Opus 5 and Codex sol 5.6. These things move quickly, so some of this will age badly.
+      Written in the time of Claude Opus 5 and GPT-5.6 Sol in Codex. These things move quickly, so some of this will age badly.
     </p>
 
   </div>
