@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How I Use Claude and Codex — Hamidreza Yaghoubi</title>
+  <link rel="icon" href="../images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:         #0d1117;
+      --bg2:        #161b22;
+      --bg3:        #21262d;
+      --border:     #30363d;
+      --accent:     #58a6ff;
+      --accent-dim: rgba(88,166,255,.12);
+      --green:      #3fb950;
+      --green-dim:  rgba(63,185,80,.12);
+      --text:       #e6edf3;
+      --muted:      #8b949e;
+      --subtle:     #6e7681;
+      --font:       'Inter', -apple-system, sans-serif;
+      --mono:       'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg); color: var(--text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: #79c0ff; }
+
+    /* Nav */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .9rem 2.5rem;
+      background: rgba(13,17,23,.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-size: .92rem; font-weight: 600; color: var(--text); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .875rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links .nav-cv {
+      color: var(--accent) !important; border: 1px solid rgba(88,166,255,.35);
+      border-radius: 5px; padding: .25rem .7rem; transition: all .2s;
+    }
+    .nav-links .nav-cv:hover { background: var(--accent-dim); }
+    .nav-links .nav-blog {
+      color: var(--green) !important; border: 1px solid rgba(63,185,80,.35);
+      border-radius: 5px; padding: .25rem .7rem; transition: all .2s;
+    }
+    .nav-links .nav-blog:hover { background: var(--green-dim); color: var(--green) !important; }
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--muted); border-radius: 2px; }
+
+    /* Article layout */
+    .article-wrap {
+      max-width: 700px; margin: 0 auto;
+      padding: 7rem 2.5rem 5rem;
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .82rem; color: var(--muted);
+      margin-bottom: 2.5rem;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    /* Article header */
+    .article-header { margin-bottom: 2.5rem; }
+    .article-meta {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .article-date { font-family: var(--mono); font-size: .75rem; color: var(--subtle); }
+    .article-tag {
+      font-size: .7rem; font-weight: 600; letter-spacing: .04em;
+      padding: .18rem .6rem; border-radius: 100px;
+      background: var(--accent-dim); color: var(--accent);
+      border: 1px solid rgba(88,166,255,.25);
+    }
+    .article-read-time { font-size: .75rem; color: var(--subtle); }
+    .article-title {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 700; line-height: 1.2;
+      background: linear-gradient(140deg, #e6edf3 30%, #8b949e 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: .9rem;
+    }
+    .article-subtitle {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.65;
+    }
+    .article-divider {
+      border: none; border-top: 1px solid var(--border); margin: 2rem 0;
+    }
+
+    /* Prose */
+    .prose { font-size: 1rem; color: var(--muted); line-height: 1.85; }
+    .prose p { margin-bottom: 1.4rem; }
+    .prose h2 {
+      font-size: 1.2rem; font-weight: 700; color: var(--text);
+      margin: 2.2rem 0 .9rem; line-height: 1.3;
+    }
+    .prose h3 {
+      font-size: 1rem; font-weight: 600; color: var(--text);
+      margin: 1.8rem 0 .7rem;
+    }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); }
+    .prose ul, .prose ol {
+      padding-left: 1.4rem; margin-bottom: 1.4rem;
+    }
+    .prose li { margin-bottom: .5rem; }
+    .prose code {
+      font-family: var(--mono); font-size: .85em;
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: .15em .45em; border-radius: 4px; color: var(--text);
+    }
+    .prose pre {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.2rem 1.4rem;
+      overflow-x: auto; margin-bottom: 1.4rem;
+    }
+    .prose pre code {
+      background: none; border: none; padding: 0;
+      font-size: .875rem; line-height: 1.7; color: var(--muted);
+    }
+    .post-note {
+      font-size: .85rem; color: var(--subtle); line-height: 1.7;
+    }
+    .prose blockquote {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.2rem; margin: 1.4rem 0;
+      color: var(--muted); font-style: italic;
+    }
+
+    /* Article footer */
+    .article-footer {
+      margin-top: 3.5rem; padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .article-footer a {
+      font-size: .875rem; color: var(--muted);
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .article-footer a:hover { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem 2.5rem;
+      text-align: center; color: var(--subtle); font-size: .82rem;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      #nav { padding: .9rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; gap: .9rem;
+        position: fixed; top: 58px; left: 0; right: 0;
+        background: var(--bg2); padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .nav-burger { display: flex; }
+      .article-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="../" class="nav-logo">Hamidreza Yaghoubi</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../">Home</a></li>
+    <li><a href="/blog/" class="nav-blog">Blog</a></li>
+    <li><a href="https://drive.google.com/file/d/1-qqD-DU9X8danPmU61DXlDQaKvg_2EZZ/view?usp=sharing"
+           target="_blank" rel="noopener" class="nav-cv">CV</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Toggle menu"
+          onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="article-wrap">
+
+  <a class="back-link" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    All posts
+  </a>
+
+  <header class="article-header">
+    <div class="article-meta">
+      <span class="article-date">Aug 24, 2026</span>
+      <span class="article-tag">Tools</span>
+      <span class="article-read-time">7 min read</span>
+    </div>
+    <h1 class="article-title">How I Use Claude and Codex</h1>
+    <p class="article-subtitle">
+      These tools are fast, and they are also prone to slop, drift, and confident nonsense. Here are the protocols I use to actually ship something.
+    </p>
+  </header>
+
+  <hr class="article-divider">
+
+  <div class="prose">
+
+    <h2>The way it used to work</h2>
+
+    <p>
+      You picked up a task from the board. Jira, Trello, whatever your team used. Then you opened VS Code or PyCharm,
+      found the module, and started holding <code>Shift</code>, clicking your way through function after function
+      until you understood that specific corner of the codebase.
+    </p>
+
+    <p>
+      Then you wrote the code the way
+      <a href="https://www.youtube.com/watch?v=7EmboKQH8lM" target="_blank" rel="noopener">Uncle Bob</a>
+      keeps telling us to. Test first. Then the function body. Respect every SOLID principle. Keep the functions small
+      and the names honest. It was slow, but at every moment you knew exactly where you were.
+    </p>
+
+    <h2>The way it works now</h2>
+
+    <p>
+      Now you are somewhere in the middle of a refactor you did not read, and Claude asks you a question about it.
+      You have no real sense of what is going on, so you scan the options for the one marked
+      <strong>(Recommended)</strong> and click it, because you would rather not let this decision interrupt your
+      scrolling.
+    </p>
+
+    <p>
+      Hours pass. Tokens burn. At the end there is a clean, refactored codebase, a dozen Opus and Sonnet agents that
+      spawned just to review functions you never looked at, and a results table full of statistics you could not define
+      if someone asked. Every number looks right. You feel very smart.
+    </p>
+
+    <p>
+      Then you actually run it, and you hit the first bug. You ask what that was. It is a small one, the fix is easy,
+      it just needs a full rerun, which takes a few hours. The rerun finishes and introduces you to the next
+      small, easy-to-fix bug.
+    </p>
+
+    <p>
+      Days go by. You have not shipped anything.
+    </p>
+
+    <h2>What I took from all of this</h2>
+
+    <p>
+      These tools are genuinely useful, and they are also prone to slop, drift, overengineering, and hallucination.
+      Both things are true at the same time. The bottleneck was never how fast the code gets written. It is whether
+      you still know what changed and why.
+    </p>
+
+    <p>
+      So you have to show up armed to the teeth. Here are the findings and protocols that actually help me ship things.
+    </p>
+
+    <h2>1. Think first, then write the prompt</h2>
+
+    <p>
+      Think about the problem. Then think about it again. Then start writing the prompt, and give the prompt itself
+      real time. A few minutes of thinking and reading the code yourself is worth hours of fixing, refactoring, and
+      rerunning later.
+    </p>
+
+    <p>
+      Ask Claude or Codex about the parts of the codebase you genuinely do not know. That is what they are good at.
+      But do not hand them the decision of <strong>where</strong> and <strong>how</strong> your code should change.
+      That part stays with you.
+    </p>
+
+    <p>
+      If you are about to run experiments, have them build the results table first, with placeholders. Verify every
+      row and every column. Then let the experiments start. You do not want to spend hours of compute only to find out
+      the results are not reported in the metric you actually care about.
+    </p>
+
+    <h2>2. Keep the comments and markdown files to a minimum</h2>
+
+    <p>
+      Do not accumulate a pile of <code>.md</code> files and inline comments. There are two reasons.
+    </p>
+
+    <p>
+      First, clean code is its own documentation. Given how much of your repository these models can hold in context,
+      they do not need comments, and they certainly do not need paragraphs in a markdown file explaining why some
+      function is implemented the way it is. They can just read it.
+    </p>
+
+    <p>
+      Second, that text is a bias vector. One stale or slightly wrong comment buried deep in the codebase is enough to
+      push the model toward a different decision, and you will not catch it while you are scrolling and clicking
+      <strong>(Recommended)</strong>.
+    </p>
+
+    <h2>3. You do not always need the biggest model</h2>
+
+    <p>
+      There is a real pull toward always reaching for the Pro Max Ultra Plus tier of whatever you are using. In my
+      experience it is not free. More thinking also means more surface area for the model to talk itself into
+      something, so the odds of a biased or overbuilt answer go up along with the capability.
+    </p>
+
+    <p>
+      Match the model to the task instead of defaulting to the largest one.
+    </p>
+
+    <h2>4. A clean codebase costs fewer tokens</h2>
+
+    <p>
+      Watch for three signals: the codebase starts feeling unfamiliar to you, Claude or Codex begins making decisions
+      that look arbitrary, or your token consumption climbs for no obvious reason.
+    </p>
+
+    <p>
+      All three usually mean the same thing. The codebase is dirty. A messy repository forces the model to explore
+      more, think more, and resolve more ambiguity, and all of that is billed. You hit the limit sooner, and the
+      natural conclusion is that you need a bigger plan or more tokens. Often you just need a cleaner repository.
+    </p>
+
+    <h2>5. Use Git, properly</h2>
+
+    <p>
+      Not just as a place to put your code. Use branches for the different things you are working on, and let Claude
+      or Codex commit and push each meaningful piece of work.
+    </p>
+
+    <p>
+      The reason is concrete. These tools run <code>git status</code> and <code>git diff</code> constantly to figure
+      out what changed, including while you are scrolling and not paying attention. You want that view to contain only
+      the changes relevant to the current task, not leftovers from an experiment that failed two hours ago.
+    </p>
+
+    <p>
+      For a bonus, open a pull request and have a separate session review it.
+    </p>
+
+    <h3>The review step I always run</h3>
+
+    <p>
+      My usual loop: I give my prompt to Claude, it implements the piece I asked for, and then, right before any heavy
+      run, I hand the whole thing to Codex for a second opinion. Codex is much faster right now, which makes it a good
+      fit for a mid-task review.
+    </p>
+
+    <pre><code>We are working on {your current goal}. This is the prompt I gave Claude,
+it has made a few changes, and here is its result. Will you verify it?
+
+I don't want you to talk about small and unimportant things. If it was OK,
+respond with OK. Otherwise, give me a copy-paste ready prompt so I can give
+it to Claude.
+
+Don't be too fine grained. Only mention things that are important or are a
+real bug. The goal is to double check everything and speed up the process
+so we can publish to {target conference}. So be unbiased, don't
+overengineer, and bring up only the important and crucial things. If
+everything is correct, just respond with OK.
+
+Don't change anything by yourself.
+
+Here is what I gave to Claude:
+{your prompt}
+
+Here is Claude's output:
+{the output}
+</code></pre>
+
+    <p>
+      The constraints in that prompt are doing most of the work. Asking for <code>OK</code> as a valid answer stops the
+      reviewer from inventing problems to look useful, and forbidding it from editing anything keeps the review a
+      review.
+    </p>
+
+    <p>
+      I know there are plugins that wire Claude and Codex together directly. For me that is overengineering. Maybe at
+      some point I will sit down and understand how they work, and then this will get another protocol.
+    </p>
+
+    <h2>6. Read and refine your CLAUDE.md and AGENTS.md</h2>
+
+    <p>
+      You would be surprised how much irrelevant material, and how many long analyses you never asked for, find their
+      way into these files. Everything in there is in context for every single request, so it is Protocol 2 with a
+      much larger blast radius.
+    </p>
+
+    <p>
+      Read them. Keep them short, simple, and concise.
+    </p>
+
+    <h2>7. Start fresh sessions</h2>
+
+    <p>
+      Last, and not the least, but actually the most important one. Use a fresh session as often as you can. These
+      models get noticeably worse somewhere past the 200k to 300k token mark, and by then you are usually arguing with
+      a version of the assistant that has been drifting for hours.
+    </p>
+
+    <p>
+      I know starting over feels expensive. You are looking at a long conversation full of context and dreading having
+      to explain all of it again. Two things make it easier than it looks.
+    </p>
+
+    <ul>
+      <li>
+        They are far more capable than the amount of spoonfeeding we tend to give them. You do not need to reconstruct
+        where everything stands. Their intelligence covers most of that gap.
+      </li>
+      <li>
+        If your codebase is clean, there is nothing to explain in the first place. You open a new session and ask for
+        the thing you want built. The repository is the context.
+      </li>
+    </ul>
+
+    <p>
+      Which is really the whole list in one line. Almost every protocol here pays off through the same mechanism: a
+      clean codebase and a clear head are what let you throw a session away without losing anything.
+    </p>
+
+    <hr class="article-divider">
+
+    <p class="post-note">
+      Written in the time of Opus 5 and Codex sol 5.6. These things move quickly, so some of this will age badly.
+    </p>
+
+  </div>
+
+  <div class="article-footer">
+    <a href="index.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to blog
+    </a>
+    <a href="mailto:yaghoubi@umd.edu">
+      Reply by email
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Hamidreza Yaghoubi · <a href="mailto:yaghoubi@umd.edu">yaghoubi@umd.edu</a></p>
+</footer>
+
+</body>
+</html>
