@@ -1,218 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How I Use Claude and Codex — Hamidreza Yaghoubi</title>
-  <link rel="icon" href="../images/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Use Claude and Codex · Hamidreza Yaghoubi</title>
+  <meta name="description" content="These tools are fast, and they are also prone to slop, drift, and confident nonsense. Here are the protocols I use to actually ship something.">
+  <link rel="canonical" href="https://hamidrezayaghoubi.github.io/blog/how-i-use-claude-and-codex.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hamidreza Yaghoubi">
+  <meta property="og:title" content="How I Use Claude and Codex">
+  <meta property="og:description" content="These tools are fast, and they are also prone to slop, drift, and confident nonsense. Here are the protocols I use to actually ship something.">
+  <meta property="og:url" content="https://hamidrezayaghoubi.github.io/blog/how-i-use-claude-and-codex.html">
+  <meta property="og:image" content="https://hamidrezayaghoubi.github.io/images/photo-720.jpg">
+  <meta property="article:published_time" content="2026-08-24">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../images/favicon.ico">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:         #0d1117;
-      --bg2:        #161b22;
-      --bg3:        #21262d;
-      --border:     #30363d;
-      --accent:     #58a6ff;
-      --accent-dim: rgba(88,166,255,.12);
-      --green:      #3fb950;
-      --green-dim:  rgba(63,185,80,.12);
-      --text:       #e6edf3;
-      --muted:      #8b949e;
-      --subtle:     #6e7681;
-      --font:       'Inter', -apple-system, sans-serif;
-      --mono:       'JetBrains Mono', monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      font-family: var(--font);
-      background: var(--bg); color: var(--text);
-      line-height: 1.6; -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; transition: color .2s; }
-    a:hover { color: #79c0ff; }
-
-    /* Nav */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: .9rem 2.5rem;
-      background: rgba(13,17,23,.85); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo { font-size: .92rem; font-weight: 600; color: var(--text); }
-    .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
-    .nav-links a { color: var(--muted); font-size: .875rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-links .nav-cv {
-      color: var(--accent) !important; border: 1px solid rgba(88,166,255,.35);
-      border-radius: 5px; padding: .25rem .7rem; transition: all .2s;
-    }
-    .nav-links .nav-cv:hover { background: var(--accent-dim); }
-    .nav-links .nav-blog {
-      color: var(--green) !important; border: 1px solid rgba(63,185,80,.35);
-      border-radius: 5px; padding: .25rem .7rem; transition: all .2s;
-    }
-    .nav-links .nav-blog:hover { background: var(--green-dim); color: var(--green) !important; }
-    .nav-burger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; padding: 4px; background: none; border: none;
-    }
-    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--muted); border-radius: 2px; }
-
-    /* Article layout */
-    .article-wrap {
-      max-width: 700px; margin: 0 auto;
-      padding: 7rem 2.5rem 5rem;
-    }
-
-    /* Back link */
-    .back-link {
-      display: inline-flex; align-items: center; gap: .4rem;
-      font-size: .82rem; color: var(--muted);
-      margin-bottom: 2.5rem;
-      transition: color .2s;
-    }
-    .back-link:hover { color: var(--accent); }
-
-    /* Article header */
-    .article-header { margin-bottom: 2.5rem; }
-    .article-meta {
-      display: flex; align-items: center; gap: .75rem;
-      margin-bottom: 1rem; flex-wrap: wrap;
-    }
-    .article-date { font-family: var(--mono); font-size: .75rem; color: var(--subtle); }
-    .article-tag {
-      font-size: .7rem; font-weight: 600; letter-spacing: .04em;
-      padding: .18rem .6rem; border-radius: 100px;
-      background: var(--accent-dim); color: var(--accent);
-      border: 1px solid rgba(88,166,255,.25);
-    }
-    .article-read-time { font-size: .75rem; color: var(--subtle); }
-    .article-title {
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      font-weight: 700; line-height: 1.2;
-      background: linear-gradient(140deg, #e6edf3 30%, #8b949e 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text; margin-bottom: .9rem;
-    }
-    .article-subtitle {
-      font-size: 1.05rem; color: var(--muted); line-height: 1.65;
-    }
-    .article-divider {
-      border: none; border-top: 1px solid var(--border); margin: 2rem 0;
-    }
-
-    /* Prose */
-    .prose { font-size: 1rem; color: var(--muted); line-height: 1.85; }
-    .prose p { margin-bottom: 1.4rem; }
-    .prose h2 {
-      font-size: 1.2rem; font-weight: 700; color: var(--text);
-      margin: 2.2rem 0 .9rem; line-height: 1.3;
-    }
-    .prose h3 {
-      font-size: 1rem; font-weight: 600; color: var(--text);
-      margin: 1.8rem 0 .7rem;
-    }
-    .prose strong { color: var(--text); font-weight: 600; }
-    .prose a { color: var(--accent); }
-    .prose ul, .prose ol {
-      padding-left: 1.4rem; margin-bottom: 1.4rem;
-    }
-    .prose li { margin-bottom: .5rem; }
-    .prose code {
-      font-family: var(--mono); font-size: .85em;
-      background: var(--bg2); border: 1px solid var(--border);
-      padding: .15em .45em; border-radius: 4px; color: var(--text);
-    }
-    .prose pre {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 1.2rem 1.4rem;
-      overflow-x: auto; margin-bottom: 1.4rem;
-    }
-    .prose pre code {
-      background: none; border: none; padding: 0;
-      font-size: .875rem; line-height: 1.7; color: var(--muted);
-    }
-    .post-note {
-      font-size: .85rem; color: var(--subtle); line-height: 1.7;
-    }
-    .prose blockquote {
-      border-left: 2px solid var(--accent);
-      padding-left: 1.2rem; margin: 1.4rem 0;
-      color: var(--muted); font-style: italic;
-    }
-
-    /* Article footer */
-    .article-footer {
-      margin-top: 3.5rem; padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem;
-    }
-    .article-footer a {
-      font-size: .875rem; color: var(--muted);
-      display: inline-flex; align-items: center; gap: .4rem;
-    }
-    .article-footer a:hover { color: var(--accent); }
-
-    footer {
-      border-top: 1px solid var(--border); padding: 2rem 2.5rem;
-      text-align: center; color: var(--subtle); font-size: .82rem;
-    }
-    footer a { color: var(--muted); }
-    footer a:hover { color: var(--accent); }
-
-    @media (max-width: 760px) {
-      #nav { padding: .9rem 1.5rem; }
-      .nav-links { display: none; flex-direction: column; gap: .9rem;
-        position: fixed; top: 58px; left: 0; right: 0;
-        background: var(--bg2); padding: 1.5rem 2rem;
-        border-bottom: 1px solid var(--border); }
-      .nav-links.open { display: flex; }
-      .nav-burger { display: flex; }
-      .article-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 
-<nav id="nav">
-  <a href="../" class="nav-logo">Hamidreza Yaghoubi</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="../">Home</a></li>
-    <li><a href="/blog/" class="nav-blog">Blog</a></li>
-    <li><a href="https://drive.google.com/file/d/1-qqD-DU9X8danPmU61DXlDQaKvg_2EZZ/view?usp=sharing"
-           target="_blank" rel="noopener" class="nav-cv">CV</a></li>
-  </ul>
-  <button class="nav-burger" aria-label="Toggle menu"
-          onclick="document.getElementById('navLinks').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Hamidreza Yaghoubi</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#publications">Publications</a></li>
+        <li><a href="./" aria-current="page">Blog</a></li>
+        <li><a href="../cv/Hamidreza_Yaghoubi_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<div class="article-wrap">
-
-  <a class="back-link" href="index.html">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-    All posts
-  </a>
-
-  <header class="article-header">
-    <div class="article-meta">
-      <span class="article-date">Aug 24, 2026</span>
-      <span class="article-tag">Tools</span>
-      <span class="article-read-time">7 min read</span>
-    </div>
-    <h1 class="article-title">How I Use Claude and Codex</h1>
-    <p class="article-subtitle">
-      These tools are fast, and they are also prone to slop, drift, and confident nonsense. Here are the protocols I use to actually ship something.
-    </p>
+<main class="wrap">
+<article class="page">
+  <header>
+    <a class="back" href="./">← All posts</a>
+    <p class="meta"><time datetime="2026-08-24">Aug 24, 2026</time> · Tools · 7 min read</p>
+    <h1>How I Use Claude and Codex</h1>
+    <p class="standfirst">These tools are fast, and they are also prone to slop, drift, and confident nonsense. Here are the protocols I use to actually ship something.</p>
   </header>
-
-  <hr class="article-divider">
 
   <div class="prose">
 
@@ -432,29 +264,22 @@ Here is Claude's output:
       clean codebase and a clear head are what let you throw a session away without losing anything.
     </p>
 
-    <hr class="article-divider">
-
     <p class="post-note">
       Written in the time of Claude Opus 5 and GPT-5.6 Sol in Codex. These things move quickly, so some of this will age badly.
     </p>
-
   </div>
 
-  <div class="article-footer">
-    <a href="index.html">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      Back to blog
-    </a>
-    <a href="mailto:yaghoubi@umd.edu">
-      Reply by email
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+  <footer class="article-foot">
+    <a class="back" href="./">← Back to blog</a>
+    <a class="back" href="mailto:yaghoubi@umd.edu">Reply by email →</a>
+  </footer>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 Hamidreza Yaghoubi · <a href="mailto:yaghoubi@umd.edu">yaghoubi@umd.edu</a></p>
   </div>
-
-</div>
-
-<footer>
-  <p>© 2026 Hamidreza Yaghoubi · <a href="mailto:yaghoubi@umd.edu">yaghoubi@umd.edu</a></p>
 </footer>
 
 </body>
