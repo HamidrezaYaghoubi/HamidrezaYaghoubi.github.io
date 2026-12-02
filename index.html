@@ -1,1057 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hamidreza Yaghoubi · AI Researcher</title>
-  <meta name="description" content="Ph.D. student at UMD GAMMA Lab researching quantization, robustness, and temporal understanding in Vision Language Models.">
-  <link rel="icon" href="images/favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamidreza Yaghoubi</title>
+  <meta name="description" content="Hamidreza Yaghoubi is a Ph.D. student at the University of Maryland (GAMMA Lab) working on making AI efficient and robust: robustness to distribution shift, quantization, and multimodal models.">
+  <link rel="canonical" href="https://hamidrezayaghoubi.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Hamidreza Yaghoubi">
+  <meta property="og:title" content="Hamidreza Yaghoubi">
+  <meta property="og:description" content="Hamidreza Yaghoubi is a Ph.D. student at the University of Maryland (GAMMA Lab) working on making AI efficient and robust: robustness to distribution shift, quantization, and multimodal models.">
+  <meta property="og:url" content="https://hamidrezayaghoubi.github.io/">
+  <meta property="og:image" content="https://hamidrezayaghoubi.github.io/images/photo-720.jpg">
+  <meta property="og:image:alt" content="Hamidreza Yaghoubi">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="images/favicon.ico">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    /* ── Variables ─────────────────────────────────────────── */
-    :root {
-      --bg:          #0d1117;
-      --bg2:         #161b22;
-      --bg3:         #21262d;
-      --border:      #30363d;
-      --border-hover:#58a6ff55;
-      --accent:      #58a6ff;
-      --accent-dim:  rgba(88,166,255,.12);
-      --accent-glow: rgba(88,166,255,.18);
-      --text:        #e6edf3;
-      --muted:       #8b949e;
-      --subtle:      #6e7681;
-      --green:       #3fb950;
-      --green-dim:   rgba(63,185,80,.12);
-      --amber:       #d29922;
-      --amber-dim:   rgba(210,153,34,.12);
-      --r:           10px;
-      --font:        'Inter', -apple-system, sans-serif;
-      --mono:        'JetBrains Mono', monospace;
-    }
-
-    /* ── Reset ─────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: var(--accent); text-decoration: none; transition: color .2s; }
-    a:hover { color: #79c0ff; }
-    img { display: block; max-width: 100%; }
-
-    /* ── Nav ───────────────────────────────────────────────── */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: .9rem 2.5rem;
-      background: rgba(13,17,23,.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      transition: border-color .3s;
-    }
-    .nav-logo {
-      font-size: .92rem; font-weight: 600;
-      color: var(--text); letter-spacing: .01em;
-      white-space: nowrap;
-    }
-    .nav-links { display: flex; gap: 1.4rem; list-style: none; align-items: center; }
-    .nav-links a {
-      color: var(--muted); font-size: .875rem; font-weight: 500;
-      letter-spacing: .02em; transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links .nav-cv {
-      color: var(--accent) !important;
-      border: 1px solid rgba(88,166,255,.35);
-      border-radius: 5px;
-      padding: .25rem .7rem;
-      transition: all .2s;
-    }
-    .nav-links .nav-cv:hover {
-      background: var(--accent-dim);
-      color: var(--accent) !important;
-    }
-    .nav-links .nav-blog {
-      color: var(--green) !important;
-      border: 1px solid rgba(63,185,80,.35);
-      border-radius: 5px;
-      padding: .25rem .7rem;
-      transition: all .2s;
-    }
-    .nav-links .nav-blog:hover {
-      background: var(--green-dim);
-      color: var(--green) !important;
-    }
-
-    /* hamburger */
-    .nav-burger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; padding: 4px; background: none; border: none;
-    }
-    .nav-burger span {
-      display: block; width: 22px; height: 2px;
-      background: var(--muted); border-radius: 2px;
-      transition: all .3s;
-    }
-
-    /* ── Hero ──────────────────────────────────────────────── */
-    #hero {
-      display: flex; align-items: center;
-      padding: 7rem 2.5rem 4rem;
-      position: relative; overflow: hidden;
-    }
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 70% 55% at 60% -5%, rgba(88,166,255,.09) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 30% at 100% 80%, rgba(88,166,255,.04) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    #hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 50px 50px;
-      opacity: .18; pointer-events: none;
-      mask-image: radial-gradient(ellipse 80% 60% at 60% 40%, black 0%, transparent 70%);
-    }
-
-    .hero-inner {
-      position: relative; z-index: 1;
-      max-width: 960px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 220px;
-      gap: 5rem; align-items: center;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: .8rem; color: var(--accent);
-      letter-spacing: .12em; text-transform: uppercase;
-      margin-bottom: .9rem;
-    }
-    .hero-name {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 700; line-height: 1.08;
-      margin-bottom: .5rem;
-      background: linear-gradient(140deg, #e6edf3 30%, #8b949e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-subtitle {
-      font-size: 1.05rem; color: var(--accent);
-      font-weight: 500; margin-bottom: 1.5rem;
-    }
-    .hero-bio {
-      color: var(--muted); font-size: .97rem;
-      line-height: 1.8; margin-bottom: 2.2rem;
-      max-width: 560px;
-      text-align: justify;
-    }
-    .hero-bio a { color: var(--accent); }
-
-    .social-row { display: flex; gap: .7rem; flex-wrap: wrap; }
-    .social-btn {
-      display: inline-flex; align-items: center; gap: .45rem;
-      padding: .45rem 1rem;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--muted); font-size: .82rem; font-weight: 500;
-      transition: all .2s;
-    }
-    .social-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-dim);
-    }
-    .social-btn svg { flex-shrink: 0; }
-    .social-btn-cv {
-      border-color: rgba(88,166,255,.4);
-      color: var(--accent);
-    }
-
-    .hero-photo { display: flex; justify-content: center; align-items: center; }
-    .photo-ring { position: relative; width: 210px; height: 210px; }
-    .photo-ring::before {
-      content: '';
-      position: absolute; inset: -3px; border-radius: 50%;
-      background: conic-gradient(from 180deg, var(--accent) 0%, transparent 40%, var(--accent) 100%);
-      opacity: .45;
-      animation: spin 8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .photo-ring img {
-      width: 100%; height: 100%;
-      border-radius: 50%; object-fit: cover;
-      position: relative; z-index: 1;
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 40px rgba(88,166,255,.2);
-    }
-
-    /* ── Section skeleton ───────────────────────────────────── */
-    .section-wrap { max-width: 960px; margin: 0 auto; padding: 3rem 2.5rem; }
-    .section-header {
-      display: flex; align-items: center; gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-    .section-header h2 {
-      font-size: 1.3rem; font-weight: 700;
-      color: var(--text); white-space: nowrap;
-    }
-    .section-line {
-      flex: 1; height: 1px;
-      background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
-    }
-    .section-num {
-      font-family: var(--mono);
-      font-size: .75rem; color: var(--accent); opacity: .6;
-    }
-
-    /* ── About ──────────────────────────────────────────────── */
-    #about .prose { display: flex; flex-direction: column; gap: 1.1rem; }
-    #about .prose p {
-      color: var(--muted); font-size: .97rem; line-height: 1.82;
-      text-align: justify;
-    }
-
-    .research-angles { display: flex; flex-direction: column; gap: 1.3rem; margin: .6rem 0; }
-    .angle {
-      display: flex; gap: 1.1rem; align-items: flex-start;
-      padding-left: 1rem;
-      border-left: 2px solid rgba(88,166,255,.35);
-      transition: border-color .2s;
-    }
-    .angle:hover { border-left-color: var(--accent); }
-    .angle-num {
-      font-family: var(--mono); font-size: .75rem;
-      color: var(--accent); font-weight: 500;
-      padding-top: .22rem; flex-shrink: 0;
-    }
-    .angle-body { font-size: .94rem; color: var(--muted); line-height: 1.82; }
-    .angle-title { font-weight: 600; color: var(--text); }
-    .angle-summary { text-align: justify; }
-    .angle-more {
-      overflow: hidden; max-height: 0;
-      transition: max-height .45s ease;
-      margin-top: .5em;
-      text-align: justify;
-    }
-    .angle-more p { margin-bottom: .6em; }
-    .angle-more p:last-child { margin-bottom: 0; }
-    .angle-more.open { max-height: 900px; }
-    .angle-toggle {
-      background: none; border: none; cursor: pointer;
-      font-family: var(--font); font-size: .8rem;
-      color: var(--accent); padding: .4rem 0 0;
-      display: inline-flex; align-items: center; gap: .25rem;
-      transition: color .2s; letter-spacing: .01em;
-    }
-    .angle-toggle:hover { color: #79c0ff; }
-
-    /* ── Citations ──────────────────────────────────────────── */
-    .cite-refs { font-size: .82em; }
-    .cite-refs a { color: var(--subtle); transition: color .2s; }
-    .cite-refs a:hover { color: var(--accent); }
-
-    /* ── Education ──────────────────────────────────────────── */
-    .edu-list { display: flex; flex-direction: column; gap: .85rem; }
-    .edu-card {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 1rem;
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 1.3rem 1.5rem;
-      transition: border-color .2s;
-    }
-    .edu-card:hover { border-color: var(--border-hover); }
-    .edu-main { flex: 1; }
-    .edu-degree { font-size: .98rem; font-weight: 600; color: var(--text); }
-    .edu-detail { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
-    .edu-right {
-      display: flex; flex-direction: column; align-items: flex-end;
-      gap: .35rem; flex-shrink: 0; text-align: right;
-    }
-    .edu-school { color: var(--accent); font-size: .88rem; font-weight: 600; }
-    .edu-date {
-      font-family: var(--mono); font-size: .76rem; color: var(--subtle);
-      background: var(--bg3); border: 1px solid var(--border);
-      padding: .25rem .65rem; border-radius: 5px;
-      white-space: nowrap;
-    }
-
-    /* ── Publications ───────────────────────────────────────── */
-    .pub-list { display: flex; flex-direction: column; gap: 1rem; }
-    .pub-card {
-      display: grid; grid-template-columns: 2.2rem 1fr;
-      gap: .9rem; align-items: start;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 1.4rem 1.5rem;
-      transition: border-color .2s, transform .2s, box-shadow .2s;
-    }
-    .pub-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 40px rgba(88,166,255,.08);
-    }
-    .pub-idx { font-family: var(--mono); font-size: .78rem; color: var(--subtle); padding-top: .15rem; }
-    .pub-title {
-      font-size: .95rem; font-weight: 600;
-      color: var(--text); line-height: 1.48; margin-bottom: .4rem;
-    }
-    .pub-title a { color: var(--text); transition: color .2s; }
-    .pub-title a:hover { color: var(--accent); }
-    .pub-authors { font-size: .84rem; color: var(--muted); line-height: 1.6; margin-bottom: .7rem; }
-    .pub-authors strong { color: var(--text); font-weight: 600; }
-    .pub-footer { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-
-    .badge {
-      display: inline-flex; align-items: center;
-      padding: .22rem .7rem; border-radius: 100px;
-      font-size: .72rem; font-weight: 600; letter-spacing: .03em;
-    }
-    .badge-blue  { background: var(--accent-dim); color: var(--accent); border: 1px solid #58a6ff33; }
-    .badge-green { background: var(--green-dim);  color: var(--green);  border: 1px solid #3fb95033; }
-    .badge-amber { background: var(--amber-dim);  color: var(--amber);  border: 1px solid #d2992233; }
-
-    .pub-link {
-      font-size: .78rem; color: var(--muted);
-      display: inline-flex; align-items: center; gap: .3rem;
-      transition: color .2s;
-    }
-    .pub-link:hover { color: var(--accent); }
-    .pub-note { font-size: .8rem; color: var(--subtle); margin-top: 1rem; padding-left: .2rem; }
-
-    /* ── Experience ─────────────────────────────────────────── */
-    .exp-card {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 1.8rem;
-      transition: border-color .2s;
-    }
-    .exp-card:hover { border-color: var(--border-hover); }
-    .exp-top {
-      display: flex; justify-content: space-between;
-      align-items: flex-start; margin-bottom: 1rem; gap: 1rem;
-    }
-    .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--text); }
-    .exp-company { color: var(--accent); font-size: .9rem; font-weight: 500; margin-top: .15rem; }
-    .exp-date {
-      font-family: var(--mono); font-size: .76rem; color: var(--subtle);
-      background: var(--bg3); border: 1px solid var(--border);
-      padding: .25rem .65rem; border-radius: 5px;
-      white-space: nowrap; flex-shrink: 0;
-    }
-    .exp-desc {
-      color: var(--muted); font-size: .9rem; line-height: 1.75; margin-bottom: 1.2rem;
-      text-align: justify;
-    }
-    .exp-items { display: flex; flex-direction: column; gap: .55rem; }
-    .exp-item {
-      display: flex; gap: .7rem;
-      font-size: .875rem; color: var(--muted); line-height: 1.65;
-    }
-    .exp-item::before { content: '▹'; color: var(--accent); flex-shrink: 0; margin-top: .03rem; }
-    .exp-item strong { color: var(--text); }
-
-    /* ── Skills ─────────────────────────────────────────────── */
-    .skills-grid { display: flex; flex-direction: column; gap: 1.1rem; }
-    .skill-group { display: flex; align-items: flex-start; gap: 1.2rem; }
-    .skill-label {
-      font-family: var(--mono); font-size: .74rem; color: var(--subtle);
-      min-width: 100px; padding-top: .32rem;
-      letter-spacing: .04em; flex-shrink: 0;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .skill-tag {
-      display: inline-flex; align-items: center;
-      padding: .26rem .72rem;
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: .8rem; color: var(--muted); font-weight: 500;
-      transition: all .2s;
-    }
-    .skill-tag:hover {
-      border-color: var(--accent); color: var(--accent); background: var(--accent-dim);
-    }
-
-    /* ── Honors ─────────────────────────────────────────────── */
-    .honors-list { display: flex; flex-direction: column; gap: .7rem; }
-    .honor-row {
-      display: grid; grid-template-columns: 2.8rem 1fr;
-      gap: 1rem; align-items: baseline;
-      padding: .9rem 1.2rem;
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 8px; transition: border-color .2s;
-    }
-    .honor-row:hover { border-color: var(--border-hover); }
-    .honor-year { font-family: var(--mono); font-size: .76rem; color: var(--accent); }
-    .honor-body { line-height: 1.5; }
-    .honor-title { font-size: .9rem; font-weight: 600; color: var(--text); }
-    .honor-org { font-size: .82rem; color: var(--muted); margin-top: .15rem; }
-
-    /* ── Teaching ────────────────────────────────────────────── */
-    .teaching-list { display: flex; flex-direction: column; gap: 1rem; }
-    .teach-card {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 1.4rem 1.5rem;
-      transition: border-color .2s;
-    }
-    .teach-card:hover { border-color: var(--border-hover); }
-    .teach-top {
-      display: flex; justify-content: space-between;
-      align-items: flex-start; gap: 1rem; margin-bottom: .6rem;
-    }
-    .teach-role { font-size: .95rem; font-weight: 700; color: var(--text); }
-    .teach-place { color: var(--accent); font-size: .85rem; font-weight: 500; margin-top: .1rem; }
-    .teach-date {
-      font-family: var(--mono); font-size: .74rem; color: var(--subtle);
-      background: var(--bg3); border: 1px solid var(--border);
-      padding: .22rem .6rem; border-radius: 5px;
-      white-space: nowrap; flex-shrink: 0;
-    }
-    .teach-courses { font-size: .85rem; color: var(--muted); line-height: 1.65; }
-    .teach-courses span { color: var(--text); font-weight: 500; }
-
-    /* ── Service ────────────────────────────────────────────── */
-    .service-list { display: flex; flex-direction: column; gap: .65rem; }
-    .service-row {
-      display: flex; justify-content: space-between;
-      align-items: center; gap: 1rem;
-      padding: .85rem 1.2rem;
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 8px; transition: border-color .2s;
-    }
-    .service-row:hover { border-color: var(--border-hover); }
-    .service-left { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-    .service-role-text { font-size: .9rem; font-weight: 500; color: var(--text); }
-    .badge-invited {
-      font-size: .68rem; font-weight: 600;
-      padding: .15rem .55rem; border-radius: 100px;
-      background: var(--green-dim); color: var(--green);
-      border: 1px solid #3fb95033; letter-spacing: .03em;
-    }
-    .service-venue { font-family: var(--mono); font-size: .8rem; color: var(--subtle); white-space: nowrap; }
-
-    /* ── Footer ─────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border); padding: 2.5rem;
-      text-align: center; color: var(--subtle); font-size: .82rem;
-    }
-    footer a { color: var(--muted); }
-    footer a:hover { color: var(--accent); }
-
-    /* ── Animations ─────────────────────────────────────────── */
-    .reveal {
-      opacity: 0; transform: translateY(18px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-    .reveal.in { opacity: 1; transform: none; }
-
-    .stagger .reveal:nth-child(1) { transition-delay: .05s; }
-    .stagger .reveal:nth-child(2) { transition-delay: .11s; }
-    .stagger .reveal:nth-child(3) { transition-delay: .17s; }
-    .stagger .reveal:nth-child(4) { transition-delay: .23s; }
-    .stagger .reveal:nth-child(5) { transition-delay: .29s; }
-    .stagger .reveal:nth-child(6) { transition-delay: .35s; }
-    .stagger .reveal:nth-child(7) { transition-delay: .41s; }
-    .stagger .reveal:nth-child(8) { transition-delay: .47s; }
-
-    /* ── Responsive ─────────────────────────────────────────── */
-    @media (max-width: 760px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
-      .hero-photo { order: -1; }
-      .photo-ring { width: 150px; height: 150px; }
-      .hero-bio { max-width: 100%; text-align: left; }
-      .social-row { justify-content: center; }
-
-      #nav { padding: .9rem 1.5rem; }
-      .nav-links {
-        display: none; flex-direction: column; gap: .9rem;
-        position: fixed; top: 58px; left: 0; right: 0;
-        background: var(--bg2); padding: 1.5rem 2rem;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-links.open { display: flex; }
-      .nav-burger { display: flex; }
-
-      .section-wrap { padding: 2.5rem 1.5rem; }
-      .exp-top { flex-direction: column; gap: .5rem; }
-      .teach-top { flex-direction: column; gap: .5rem; }
-      .service-row { flex-direction: column; align-items: flex-start; gap: .4rem; }
-      .skill-group { flex-direction: column; gap: .5rem; }
-      .honor-row { grid-template-columns: 2.4rem 1fr; }
-      .edu-card { flex-direction: column; gap: .5rem; }
-      .edu-right { align-items: flex-start; text-align: left; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hamidreza Yaghoubi",
+    "alternateName": "Hamidreza Yaghoubi Araghi",
+    "jobTitle": "Ph.D. Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Maryland, College Park" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sharif University of Technology" },
+    "url": "https://hamidrezayaghoubi.github.io/",
+    "image": "https://hamidrezayaghoubi.github.io/images/photo-720.jpg",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=oa9KkfkAAAAJ&hl=en",
+      "https://github.com/HamidrezaYaghoubi",
+      "https://www.linkedin.com/in/hamidreza-yaghoubi-2960611b8",
+      "https://x.com/Hamidreza_ygh"
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="page-home">
 
-<!-- ── Navigation ──────────────────────────────────────────── -->
-<nav id="nav">
-  <div class="nav-logo">Hamidreza Yaghoubi</div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about"        onclick="closeNav()">About</a></li>
-    <li><a href="#publications" onclick="closeNav()">Publications</a></li>
-    <li><a href="#experience"   onclick="closeNav()">Experience</a></li>
-    <li><a href="#skills"       onclick="closeNav()">Skills</a></li>
-    <li><a href="#honors"       onclick="closeNav()">Honors</a></li>
-    <li><a href="#teaching"     onclick="closeNav()">Teaching</a></li>
-    <li><a href="#service"      onclick="closeNav()">Service</a></li>
-    <li><a href="/blog/"        onclick="closeNav()" class="nav-blog">Blog</a></li>
-    <li><a href="https://drive.google.com/file/d/1D1Wu4ikLHw2POzyIWrJOUTtnRaE-QWl5/view?usp=sharing"
-           target="_blank" rel="noopener" class="nav-cv" onclick="closeNav()">CV</a></li>
-  </ul>
-  <button class="nav-burger" id="burger" aria-label="Toggle menu" onclick="toggleNav()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- ── Hero ────────────────────────────────────────────────── -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <p class="hero-eyebrow">AI Efficiency · Robustness · Temporal Reasoning</p>
-      <h1 class="hero-name">Hamidreza<br>Yaghoubi</h1>
-      <p class="hero-subtitle">Ph.D. Student · UMD GAMMA Lab</p>
-      <p class="hero-bio">
-        I build AI systems that stay reliable under the pressures of real-world deployment:
-        distribution shift, quantization constraints, and temporal complexity.
-        My current focus is on quantization and temporal understanding in Vision Language Models.
-        I'm a Ph.D. student at UMD's
-        <a href="https://gamma.umd.edu/" target="_blank" rel="noopener">GAMMA Lab</a>,
-        working with
-        <a href="https://www.cs.umd.edu/~lin/" target="_blank" rel="noopener">Prof. Ming Lin</a>.
-      </p>
-      <div class="social-row">
-        <a href="mailto:yaghoubi@umd.edu" class="social-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Email
-        </a>
-        <a href="https://scholar.google.com/citations?user=oa9KkfkAAAAJ&hl=en" target="_blank" rel="noopener" class="social-btn">
-          <svg width="15" height="15" viewBox="0 0 512 512" fill="currentColor"><path d="M256 411.12L0 202.667 256 0l256 202.667zM256 444.44L0 237.21l256 274.79 256-274.79z"/></svg>
-          Scholar
-        </a>
-        <a href="https://github.com/HamidrezaYaghoubi" target="_blank" rel="noopener" class="social-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/hamidreza-yaghoubi-2960611b8" target="_blank" rel="noopener" class="social-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://drive.google.com/file/d/1D1Wu4ikLHw2POzyIWrJOUTtnRaE-QWl5/view?usp=sharing"
-           target="_blank" rel="noopener" class="social-btn social-btn-cv">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          CV
-        </a>
-      </div>
-    </div>
-    <div class="hero-photo">
-      <div class="photo-ring">
-        <img src="images/profile.png" alt="Hamidreza Yaghoubi" loading="eager">
-      </div>
-    </div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">Hamidreza Yaghoubi</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="cv/Hamidreza_Yaghoubi_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
   </div>
-</section>
+</header>
 
-<!-- ── About ────────────────────────────────────────────────── -->
-<div class="section-wrap" id="about">
-  <div class="section-header">
-    <span class="section-num">01</span>
-    <h2>About</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="prose">
-    <p class="reveal">
-      I build AI systems that stay reliable when they leave the lab: on edge devices,
-      under distribution shift, and under the compute constraints of real-world deployment.
-      I approach this through three connected threads:
-    </p>
-    <div class="research-angles reveal">
+<main class="wrap">
 
-      <div class="angle">
-        <span class="angle-num">01</span>
-        <div class="angle-body">
-          <span class="angle-title">Robustness. </span><span class="angle-summary">Models that generalize well on average can fail silently on the inputs that matter most: rare events, distribution shift, and underrepresented subgroups.</span>
-          <div class="angle-more" id="angle-more-1">
-            <p>Models trained with standard empirical risk minimization learn shortcuts: features that correlate with labels in the training distribution but break on out-of-distribution inputs, causing confident failures on the inputs that matter most. My work targets this through spurious correlation methods that recover worst-group accuracy without group annotations (Decompose-and-Compose, CVPR 2024; Annotation-Free Group Robustness, OOD-CV @ ICCV 2023).</p>
-            <p>The same gap appears in trajectory forecasting: training datasets reflect typical, average driving behavior, so models perform poorly on rare or out-of-distribution driving styles. In AV deployment, a system that has not learned to anticipate aggressive or erratic drivers will simply fail to account for them on the road, which is not just an accuracy problem.</p>
-          </div>
-          <button class="angle-toggle" id="angle-btn-1" onclick="toggleAngle(1)">Show more ↓</button>
-        </div>
-      </div>
-
-      <div class="angle">
-        <span class="angle-num">02</span>
-        <div class="angle-body">
-          <span class="angle-title">Efficiency. </span><span class="angle-summary">Quantization is one of the most practical paths to efficient AI, but it can quietly change <em>which</em> inputs a model gets right, not just overall accuracy.</span>
-          <div class="angle-more" id="angle-more-2">
-            <p>Quantization converts full-precision model weights to lower-bit representations for efficient inference on constrained hardware. But compression is not neutral: PTQ models often preserve clean-input accuracy while losing robustness to distribution shift, a gap Recti-Q (IROS 2026) targets with a lightweight feature-space rectification adapter. AI's growing energy demand <span class="cite-refs">[<a href="https://www.nytimes.com/interactive/2026/04/27/opinion/electricity-power-grid-infrastructure.html" target="_blank" rel="noopener">NYT ↗</a>, <a href="https://www.bloomberg.com/graphics/2025-ai-data-centers-electricity-prices/" target="_blank" rel="noopener">Bloomberg ↗</a>]</span> makes efficient models more than an engineering preference.</p>
-            <p>Beyond robustness-aware quantization, I'm interested in smarter compression strategies more broadly and in applying quantization to Vision Language Models, where inference costs are especially high and edge deployment most pressing.</p>
-          </div>
-          <button class="angle-toggle" id="angle-btn-2" onclick="toggleAngle(2)">Show more ↓</button>
-        </div>
-      </div>
-
-      <div class="angle">
-        <span class="angle-num">03</span>
-        <div class="angle-body">
-          <span class="angle-title">Edge AI &amp; Temporal Understanding. </span><span class="angle-summary">Temporal reasoning in Vision Language Models is both computationally demanding and safety-critical, a gap that makes quantization-aware design for edge deployment essential.</span>
-          <div class="angle-more" id="angle-more-3">
-            <p>Edge devices, from phones to autonomous vehicles, must run complex AI under strict constraints on memory, latency, and power. The hardest challenge in this space is temporal understanding in Vision Language Models: reasoning about events, sequences, and causality across video frames.</p>
-            <p>This is my current primary research focus. VLMs are already expensive to run; genuine temporal reasoning makes the compute demands more acute. Making this viable at the edge requires quantization-aware design from the ground up, connecting directly to the efficiency and robustness directions above.</p>
-          </div>
-          <button class="angle-toggle" id="angle-btn-3" onclick="toggleAngle(3)">Show more ↓</button>
-        </div>
-      </div>
-
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-aside">
+      <picture class="photo">
+        <source type="image/webp" srcset="images/photo-360.webp 360w, images/photo-720.webp 720w" sizes="176px">
+        <img src="images/photo-360.jpg" width="176" height="176" alt="Hamidreza Yaghoubi">
+      </picture>
+      <ul class="profiles">
+        <li><a href="mailto:yaghoubi@umd.edu" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+        <li><a href="https://scholar.google.com/citations?user=oa9KkfkAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li>
+        <li><a href="cv/Hamidreza_Yaghoubi_CV.pdf" target="_blank" rel="noopener" aria-label="CV" title="CV">CV</a></li>
+        <li><a href="https://github.com/HamidrezaYaghoubi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/hamidreza-yaghoubi-2960611b8" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.6" cy="3.7" r="1.45"/><path d="M2.4 6.2h2.4V14H2.4z"/><path d="M6.5 6.2h2.3v1.1c.45-.8 1.3-1.35 2.5-1.35 2 0 2.9 1.25 2.9 3.35V14h-2.4V9.75c0-1.05-.4-1.7-1.3-1.7-1 0-1.6.7-1.6 1.85V14H6.5z"/></svg></a></li>
+        <li><a href="https://x.com/Hamidreza_ygh" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      </ul>
     </div>
-    <p class="reveal">
-      These three threads are tightly connected: reliable temporal reasoning demands
-      computational precision that standard quantization can undermine, making
-      robustness-aware efficiency a central challenge in my work.
-    </p>
-  </div>
-</div>
-
-<!-- ── Education ─────────────────────────────────────────────── -->
-<div class="section-wrap" id="education">
-  <div class="section-header">
-    <span class="section-num">02</span>
-    <h2>Education</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="edu-list stagger">
-    <div class="edu-card reveal">
-      <div class="edu-main">
-        <div class="edu-degree">Ph.D. in Computer Engineering</div>
-        <div class="edu-detail">Advisor: <a href="https://www.cs.umd.edu/~lin/" target="_blank" rel="noopener">Prof. Ming Lin</a> · GAMMA Lab</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-school">University of Maryland, College Park</div>
-        <div class="edu-date">2024 – Present</div>
-      </div>
+    <div class="hero-main">
+      <h1 id="name">Hamidreza Yaghoubi</h1>
+      <p class="role">Ph.D. student, University of Maryland&nbsp;· <a href="https://gamma.umd.edu/" target="_blank" rel="noopener">GAMMA&nbsp;Lab</a></p>
+      <p class="statement">I make AI models efficient and robust, so they are safe to deploy.</p>
+      <p class="intro">I’m a third-year Ph.D. student in Electrical and Computer Engineering, advised by <a href="https://www.cs.umd.edu/~lin/" target="_blank" rel="noopener">Prof.&nbsp;Ming&nbsp;C.&nbsp;Lin</a>. Before Maryland I studied at Sharif University of Technology and worked for two years as a machine learning engineer at Tapsi.</p>
     </div>
-    <div class="edu-card reveal">
-      <div class="edu-main">
-        <div class="edu-degree">M.Sc. in Computer Engineering</div>
-        <div class="edu-detail">Advisor: <a href="https://www.cs.umd.edu/~lin/" target="_blank" rel="noopener">Prof. Ming Lin</a> · GAMMA Lab</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-school">University of Maryland, College Park</div>
-        <div class="edu-date">2024 – 2026</div>
-      </div>
-    </div>
-    <div class="edu-card reveal">
-      <div class="edu-main">
-        <div class="edu-degree">B.Sc. in Computer Engineering</div>
-        <div class="edu-detail">Advisors: <a href="https://sharif.edu/~soleymani/" target="_blank" rel="noopener">Prof. Mahdieh Soleymani</a> · <a href="https://sharif.edu/~rohban/index.html" target="_blank" rel="noopener">Prof. Mohammad Hossein Rohban</a></div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-school">Sharif University of Technology</div>
-        <div class="edu-date">2019 – 2024</div>
-      </div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- ── Publications ─────────────────────────────────────────── -->
-<div class="section-wrap" id="publications">
-  <div class="section-header">
-    <span class="section-num">03</span>
-    <h2>Publications &amp; Preprints</h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="pub-list stagger">
-
-    <div class="pub-card reveal">
-      <span class="pub-idx">01</span>
+  <section class="section" id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
+    <dl class="areas">
       <div>
-        <div class="pub-title">
-          <a href="https://arxiv.org/abs/2607.18540" target="_blank" rel="noopener">
-            Recti-Q: Feature-Space Rectification for Out-of-Distribution-Robust Quantized Perception in Edge Robotics
-          </a>
-        </div>
-        <div class="pub-authors">
-          <strong>Hamidreza Yaghoubi*</strong>, Parastoo Pilevar*, and Ming C. Lin
-        </div>
-        <div class="pub-footer">
-          <span class="badge badge-blue">IROS 2026</span>
-          <a href="https://arxiv.org/abs/2607.18540" target="_blank" rel="noopener" class="pub-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Paper
-          </a>
-          <a href="https://hamidrezayaghoubi.github.io/Recti-Q/" target="_blank" rel="noopener" class="pub-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            Project Page
-          </a>
-        </div>
+        <dt>Robustness</dt>
+        <dd>Models that keep working when the data shifts away from what they were trained on.</dd>
       </div>
-    </div>
-
-    <div class="pub-card reveal">
-      <span class="pub-idx">02</span>
       <div>
-        <div class="pub-title">
-          PolySona: Parameter-Efficient Driving Style Modeling for Trajectory Prediction
-        </div>
-        <div class="pub-authors">
-          Laura Zheng, <strong>Hamidreza Yaghoubi</strong>, Tony Wu, Tianyi Zhou, and Ming C. Lin
-        </div>
-        <div class="pub-footer">
-          <span class="badge badge-blue">IROS 2026</span>
-        </div>
+        <dt>Efficiency</dt>
+        <dd>Quantized and parameter-efficient models that stay robust under that shift.</dd>
       </div>
-    </div>
-
-    <div class="pub-card reveal">
-      <span class="pub-idx">03</span>
       <div>
-        <div class="pub-title">
-          <a href="https://arxiv.org/abs/2503.04994" target="_blank" rel="noopener">
-            Quantifying and Modeling Driving Styles in Trajectory Forecasting
-          </a>
-        </div>
-        <div class="pub-authors">
-          Laura Zheng*, <strong>Hamidreza Yaghoubi*</strong>, Tony Wu, Sandeep Thalapanane, Tianyi Zhou, and Ming C. Lin
-        </div>
-        <div class="pub-footer">
-          <span class="badge badge-blue">IROS 2025</span>
-          <a href="https://arxiv.org/abs/2503.04994" target="_blank" rel="noopener" class="pub-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Paper
-          </a>
-        </div>
+        <dt>Multimodal AI</dt>
+        <dd>Models that stay efficient and robust on long inputs of text, audio and video.</dd>
       </div>
-    </div>
+    </dl>
+  </section>
 
-    <div class="pub-card reveal">
-      <span class="pub-idx">04</span>
+  <section class="section" id="publications" aria-labelledby="publications-h">
+    <h2 id="publications-h">Publications</h2>
+
+    <article class="pub" id="pub-recti-q">
+      <img src="images/pubs/recti-q.webp" width="200" height="133" loading="lazy" alt="Figure from the Recti-Q paper">
+      <div class="pub-text">
+        <h3 class="title"><a href="https://arxiv.org/abs/2607.18540" target="_blank" rel="noopener">Recti-Q: Feature-Space Rectification for Out-of-Distribution-Robust Quantized Perception in Edge Robotics</a></h3>
+        <p class="authors"><strong>Hamidreza Yaghoubi</strong>*, Parastoo Pilevar*, Ming&nbsp;C.&nbsp;Lin</p>
+        <p class="pub-meta"><span class="venue">IROS 2026</span> <a href="https://arxiv.org/abs/2607.18540" target="_blank" rel="noopener">Paper</a> <a href="https://hamidrezayaghoubi.github.io/Recti-Q/" target="_blank" rel="noopener">Project</a> <a href="https://github.com/HamidrezaYaghoubi/Recti-Q" target="_blank" rel="noopener">Code</a></p>
+        <p class="summary">Quantized models lose robustness under distribution shift. A LoRA adapter, under 1% extra parameters, recovers a substantial portion.</p>
+      </div>
+    </article>
+
+    <article class="pub" id="pub-polysona">
+      <img src="images/pubs/polysona.webp" width="200" height="133" loading="lazy" alt="Figure from the PolySona paper">
+      <div class="pub-text">
+        <h3 class="title"><a href="https://laurayuzheng.github.io/polysona/" target="_blank" rel="noopener">PolySona: Modular Driving Styles in Trajectory Prediction</a></h3>
+        <p class="authors">Laura Zheng, <strong>Hamidreza Yaghoubi</strong>, Tony Wu, Tianyi Zhou, Ming&nbsp;C.&nbsp;Lin</p>
+        <p class="pub-meta"><span class="venue">IROS 2026</span> <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=oa9KkfkAAAAJ&amp;citation_for_view=oa9KkfkAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">Paper</a> <a href="https://laurayuzheng.github.io/polysona/" target="_blank" rel="noopener">Project</a></p>
+        <p class="summary">A parameter-efficient mixture of LoRA experts that extracts latent driving styles for style-consistent prediction and counterfactual simulation.</p>
+      </div>
+    </article>
+
+    <article class="pub" id="pub-driving-styles">
+      <img src="images/pubs/driving-styles.webp" width="200" height="133" loading="lazy" alt="Figure from the paper Quantifying and Modeling Driving Styles in Trajectory Forecasting">
+      <div class="pub-text">
+        <h3 class="title"><a href="https://arxiv.org/abs/2503.04994" target="_blank" rel="noopener">Quantifying and Modeling Driving Styles in Trajectory Forecasting</a></h3>
+        <p class="authors">Laura Zheng*, <strong>Hamidreza Yaghoubi</strong>*, Tony Wu, Sandeep Thalapanane, Tianyi Zhou, Ming&nbsp;C.&nbsp;Lin</p>
+        <p class="pub-meta"><span class="venue">IROS 2025</span> <a href="https://arxiv.org/abs/2503.04994" target="_blank" rel="noopener">Paper</a> <a href="https://gamma.umd.edu/traj_style_analysis/" target="_blank" rel="noopener">Project</a></p>
+        <p class="summary">Measures how driving styles are distributed in real-world data, and conditions forecasting on style to do better on rarer styles.</p>
+      </div>
+    </article>
+
+    <article class="pub" id="pub-dac">
+      <img src="images/pubs/dac.webp" width="200" height="133" loading="lazy" alt="Figure from the Decompose-and-Compose paper">
+      <div class="pub-text">
+        <h3 class="title"><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024_paper.pdf" target="_blank" rel="noopener">Decompose-and-Compose: A Compositional Approach to Mitigating Spurious Correlation</a></h3>
+        <p class="authors">Fahimeh Hosseini Noohdani, Parsa Hosseini*, Aryan Yazdan Parast*, <strong>Hamidreza Yaghoubi</strong>, Mahdieh Soleymani Baghshah</p>
+        <p class="pub-meta"><span class="venue">CVPR 2024</span> <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024_paper.pdf" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/fhn98/DaC" target="_blank" rel="noopener">Code</a></p>
+        <p class="summary">Recombines causal and spurious image parts into counterfactual training data, improving worst-group accuracy without group labels during training.</p>
+      </div>
+    </article>
+
+    <article class="pub" id="pub-lfr">
+      <img src="images/pubs/lfr.webp" width="200" height="133" loading="lazy" alt="Figure from the paper Annotation-Free Group Robustness via Loss-Based Resampling">
+      <div class="pub-text">
+        <h3 class="title"><a href="https://arxiv.org/abs/2312.04893" target="_blank" rel="noopener">Annotation-Free Group Robustness via Loss-Based Resampling</a></h3>
+        <p class="authors">Mahdi Ghaznavi, Hesam Asadollahzadeh, <strong>Hamidreza Yaghoubi</strong>, Fahimeh Hosseini Noohdani, Mohammad Hossein Rohban, Mahdieh Soleymani Baghshah</p>
+        <p class="pub-meta"><span class="venue">OOD-CV Workshop @ ICCV 2023</span> <a href="https://arxiv.org/abs/2312.04893" target="_blank" rel="noopener">Paper</a></p>
+        <p class="summary">Infers groups from an ERM model’s losses and retrains only the last layer, with no group annotations for training.</p>
+      </div>
+    </article>
+
+    <h3 class="pub-group" id="under-review">Under review</h3>
+    <ul class="pending">
+      <li>A training-free decoding method that reduces spatial and temporal hallucinations in video-language models. <span class="who">First author</span></li>
+      <li>Low-bit post-training quantization for transformers, in vision and in language models. <span class="who">First author</span></li>
+    </ul>
+    <p class="fine">* Equal contribution</p>
+    <p class="more"><a href="https://scholar.google.com/citations?user=oa9KkfkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar</a></p>
+  </section>
+
+  <section class="section" id="industry" aria-labelledby="industry-h">
+    <h2 id="industry-h">Industry</h2>
+    <p class="job"><strong>Machine Learning Engineer at Tapsi</strong> <span class="when">Feb 2021 – Feb 2023</span></p>
+    <p class="job-note">A ride-hailing company in Iran similar to Uber</p>
+    <dl class="work">
       <div>
-        <div class="pub-title">
-          <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024_paper.pdf" target="_blank" rel="noopener">
-            Decompose-and-Compose: A Compositional Approach to Mitigating Spurious Correlation
-          </a>
-        </div>
-        <div class="pub-authors">
-          Fahimeh Hosseini Noohdani, Parsa Hosseini*, Aryan Yazdan Parast*,
-          <strong>Hamidreza Yaghoubi</strong>, Mahdieh Soleymani Baghshah
-        </div>
-        <div class="pub-footer">
-          <span class="badge badge-green">CVPR 2024</span>
-          <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024_paper.pdf" target="_blank" rel="noopener" class="pub-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Paper
-          </a>
-        </div>
+        <dt>Estimated time of arrival</dt>
+        <dd>Shipped a real-time traffic estimation pipeline. The estimate sets the price and the driver of every ride, and the model failed most at rush hour, when traffic changes faster than its data. A lightweight post-processing model cut mean absolute error by 3% and raised completed rides by 1.5%; removing a data-preparation bottleneck made end-to-end prediction 60× faster.</dd>
       </div>
-    </div>
-
-    <div class="pub-card reveal">
-      <span class="pub-idx">05</span>
       <div>
-        <div class="pub-title">
-          <a href="https://arxiv.org/pdf/2312.04893" target="_blank" rel="noopener">
-            Annotation-Free Group Robustness via Loss-Based Resampling
-          </a>
-        </div>
-        <div class="pub-authors">
-          Mahdi Ghaznavi, Hesam Asadollahzadeh, <strong>Hamidreza Yaghoubi</strong>,
-          Fahimeh Hosseini Noohdani, Mohammad Hossein Rohban, Mahdieh Soleymani Baghshah
-        </div>
-        <div class="pub-footer">
-          <span class="badge badge-amber">OOD-CV @ ICCV 2023</span>
-          <a href="https://arxiv.org/pdf/2312.04893" target="_blank" rel="noopener" class="pub-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Paper
-          </a>
-        </div>
+        <dt>Location search</dt>
+        <dd>Designed and built an in-house search engine on Elasticsearch, from ingesting and cleaning raw geodata to offline and online quality metrics aligned with marketplace KPIs.</dd>
       </div>
-    </div>
-
-  </div>
-  <p class="pub-note reveal">* Equal contribution</p>
-</div>
-
-<!-- ── Experience ────────────────────────────────────────────── -->
-<div class="section-wrap" id="experience">
-  <div class="section-header">
-    <span class="section-num">04</span>
-    <h2>Work Experience</h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="exp-card reveal">
-    <div class="exp-top">
       <div>
-        <div class="exp-role">Data Scientist</div>
-        <div class="exp-company">TAPSI · Tehran, Iran</div>
+        <dt>Destination suggestion</dt>
+        <dd>A Gaussian mixture model that suggests a rider’s destination from their past trips.</dd>
       </div>
-      <div class="exp-date">Feb 2021 – Feb 2023</div>
-    </div>
-    <p class="exp-desc">
-      TAPSI is an Iranian ride-hailing company similar to Uber, and stands as one of Iran's largest
-      and most technologically advanced companies. Notable projects I contributed to include:
-    </p>
-    <div class="exp-items">
-      <div class="exp-item">
-        <span><strong>Estimated Time of Arrival (ETA):</strong> Investigated and developed traffic prediction models using PyTorch, PySpark, and Luigi. Added lightweight post-processing that reduced absolute error by <strong>3%</strong>, increased completed rides by <strong>1.5%</strong>, and eliminated a data-prep bottleneck enabling <strong>60× faster inference</strong>.</span>
-      </div>
-      <div class="exp-item">
-        <span><strong>Location Search Engine:</strong> Processed raw data and built an in-house search engine with Elasticsearch, including geodata ingestion and cleaning pipelines. Defined offline and online quality metrics aligned with marketplace KPIs.</span>
-      </div>
-      <div class="exp-item">
-        <span><strong>GPS Denoising:</strong> Applied noise reduction techniques to enhance GPS data quality and reliability for location-based services.</span>
-      </div>
-      <div class="exp-item">
-        <span><strong>Destination Suggestion:</strong> Built a Gaussian Mixture Model-based destination recommender using user ride history and behavioral patterns.</span>
-      </div>
-    </div>
-  </div>
-</div>
+    </dl>
+  </section>
 
-<!-- ── Skills ───────────────────────────────────────────────── -->
-<div class="section-wrap" id="skills">
-  <div class="section-header">
-    <span class="section-num">05</span>
-    <h2>Skills</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="skills-grid reveal">
-    <div class="skill-group">
-      <span class="skill-label">Research</span>
-      <div class="skill-tags">
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">PyTorch</span>
-        <span class="skill-tag">TensorFlow</span>
-        <span class="skill-tag">Keras</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-label">Data &amp; Infra</span>
-      <div class="skill-tags">
-        <span class="skill-tag">PySpark</span>
-        <span class="skill-tag">Pandas</span>
-        <span class="skill-tag">NumPy</span>
-        <span class="skill-tag">Matplotlib</span>
-        <span class="skill-tag">Seaborn</span>
-        <span class="skill-tag">Luigi</span>
-        <span class="skill-tag">SQL</span>
-        <span class="skill-tag">Bash</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-label">Systems</span>
-      <div class="skill-tags">
-        <span class="skill-tag">C++</span>
-        <span class="skill-tag">C</span>
-        <span class="skill-tag">Java</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-label">Languages</span>
-      <div class="skill-tags">
-        <span class="skill-tag">English</span>
-        <span class="skill-tag">Persian</span>
-      </div>
-    </div>
-  </div>
-</div>
+  <section class="section" id="honors" aria-labelledby="honors-h">
+    <h2 id="honors-h">Honors</h2>
+    <ul class="ledger">
+      <li><time class="meta" datetime="2025">2025</time><span>UMD ECE Summer Research Fellowship</span></li>
+      <li><time class="meta" datetime="2019">2019</time><span>Bronze Medal, 13th International Olympiad on Astronomy and Astrophysics</span></li>
+      <li><time class="meta" datetime="2018">2018</time><span>Gold Medal, 14th National Olympiad on Astronomy and Astrophysics, Iran</span></li>
+      <li><time class="meta" datetime="2015">2015</time><span>Winner, 1st Tehran and Alborz Province Inventions Festival</span></li>
+    </ul>
+  </section>
 
-<!-- ── Honors & Awards ───────────────────────────────────────── -->
-<div class="section-wrap" id="honors">
-  <div class="section-header">
-    <span class="section-num">06</span>
-    <h2>Honors &amp; Awards</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="honors-list stagger">
-    <div class="honor-row reveal">
-      <span class="honor-year">2025</span>
-      <div class="honor-body">
-        <div class="honor-title">Fellowship: UMD ECE Summer Research Fellowship</div>
-        <div class="honor-org">University of Maryland, College Park · Maryland, USA</div>
-      </div>
-    </div>
-    <div class="honor-row reveal">
-      <span class="honor-year">2019</span>
-      <div class="honor-body">
-        <div class="honor-title">Bronze Medal: 13th International Olympiad on Astronomy and Astrophysics</div>
-        <div class="honor-org">Keszthely, Hungary</div>
-      </div>
-    </div>
-    <div class="honor-row reveal">
-      <span class="honor-year">2018</span>
-      <div class="honor-body">
-        <div class="honor-title">Gold Medal: 14th National Olympiad on Astronomy and Astrophysics</div>
-        <div class="honor-org">Tehran, Iran</div>
-      </div>
-    </div>
-    <div class="honor-row reveal">
-      <span class="honor-year">2015</span>
-      <div class="honor-body">
-        <div class="honor-title">Winner: 1st Tehran and Alborz Province Inventions Festival</div>
-        <div class="honor-org">Tehran, Iran</div>
-      </div>
-    </div>
-  </div>
-</div>
+  <section class="section" id="service" aria-labelledby="service-h">
+    <h2 id="service-h">Service</h2>
+    <!-- One row per role: the venue, then the role in grey. -->
+    <ul class="ledger">
+      <li><time class="meta" datetime="2027">2027</time><span>ICLR <span class="who">Reviewer</span></span></li>
+      <li><time class="meta" datetime="2026">2026</time><span>NeurIPS <span class="who">Invited reviewer</span></span></li>
+      <li><time class="meta" datetime="2026">2026</time><span>ECCV <span class="who">Invited reviewer</span></span></li>
+      <li><time class="meta" datetime="2026">2026</time><span>CVPR <span class="who">Invited reviewer</span></span></li>
+      <li><time class="meta" datetime="2025">2025</time><span>ICRA <span class="who">Reviewer</span></span></li>
+      <li><time class="meta" datetime="2025">2025</time><span>ICLR <a href="https://scslworkshop.github.io" target="_blank" rel="noopener">Workshop on Spurious Correlation and Shortcut Learning</a> <span class="who">Reviewer</span></span></li>
+      <li><time class="meta" datetime="2021">2021</time><span>Webelopers Web Programming Competition <span class="who">Branding team</span></span></li>
+      <li><time class="meta" datetime="2019">2019</time><span>15th Asian-Pacific Astronomy Olympiad <span class="who">Practical round committee</span></span></li>
+    </ul>
+    <p class="more"><a href="cv/Hamidreza_Yaghoubi_CV.pdf" target="_blank" rel="noopener">Education, teaching and more in the CV&nbsp;<span aria-hidden="true">↗</span></a></p>
+  </section>
 
-<!-- ── Teaching ──────────────────────────────────────────────── -->
-<div class="section-wrap" id="teaching">
-  <div class="section-header">
-    <span class="section-num">07</span>
-    <h2>Teaching Experience</h2>
-    <div class="section-line"></div>
-  </div>
-  <div class="teaching-list stagger">
-    <div class="teach-card reveal">
-      <div class="teach-top">
-        <div>
-          <div class="teach-role">Teaching Assistant</div>
-          <div class="teach-place">University of Maryland, College Park</div>
-        </div>
-        <div class="teach-date">Fall 2024 – Present</div>
-      </div>
-      <div class="teach-courses">
-        <span>Computer Organization</span>
-      </div>
-    </div>
-    <div class="teach-card reveal">
-      <div class="teach-top">
-        <div>
-          <div class="teach-role">Teaching Assistant</div>
-          <div class="teach-place">Sharif University of Technology</div>
-        </div>
-        <div class="teach-date">2020 – 2024</div>
-      </div>
-      <div class="teach-courses">
-        Graduate: <span>Deep Learning, Machine Learning, Intelligent Analysis of Biomedical Images</span><br>
-        Undergraduate: <span>Artificial Intelligence, Advanced Programming</span>
-      </div>
-    </div>
-    <div class="teach-card reveal">
-      <div class="teach-top">
-        <div>
-          <div class="teach-role">Teacher</div>
-          <div class="teach-place">Top High Schools in Iran</div>
-        </div>
-        <div class="teach-date">2018 – 2022</div>
-      </div>
-      <div class="teach-courses">
-        Instructing and mentoring students for <span>National and International Olympiads in Astronomy and Astrophysics</span>.
-      </div>
-    </div>
-  </div>
-</div>
+</main>
 
-<!-- ── Academic Service ──────────────────────────────────────── -->
-<div class="section-wrap" id="service">
-  <div class="section-header">
-    <span class="section-num">08</span>
-    <h2>Academic Service</h2>
-    <div class="section-line"></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 Hamidreza Yaghoubi · <a href="mailto:yaghoubi@umd.edu">yaghoubi@umd.edu</a></p>
   </div>
-
-  <div class="service-list stagger">
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Reviewer</span>
-        <span class="badge-invited">Invited</span>
-      </div>
-      <span class="service-venue">NeurIPS 2026</span>
-    </div>
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Reviewer</span>
-        <span class="badge-invited">Invited</span>
-      </div>
-      <span class="service-venue">ECCV 2026</span>
-    </div>
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Reviewer</span>
-        <span class="badge-invited">Invited</span>
-      </div>
-      <span class="service-venue">CVPR 2026</span>
-    </div>
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Reviewer</span>
-      </div>
-      <span class="service-venue">ICRA 2025</span>
-    </div>
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Reviewer,
-          <a href="https://scslworkshop.github.io" target="_blank" rel="noopener"
-             style="font-size:.84rem; color:var(--accent);">
-            Workshop on Spurious Correlation and Shortcut Learning
-          </a>
-        </span>
-      </div>
-      <span class="service-venue">ICLR 2025</span>
-    </div>
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Branding Team Member, Webelopers Web Programming Competition</span>
-      </div>
-      <span class="service-venue">2021</span>
-    </div>
-    <div class="service-row reveal">
-      <div class="service-left">
-        <span class="service-role-text">Practical Round Committee Member, 15th Asian-Pacific Astronomy Olympiad</span>
-      </div>
-      <span class="service-venue">2019</span>
-    </div>
-  </div>
-</div>
-
-<!-- ── Footer ───────────────────────────────────────────────── -->
-<footer>
-  <p>
-    © 2026 Hamidreza Yaghoubi ·
-    <a href="mailto:yaghoubi@umd.edu">yaghoubi@umd.edu</a>
-  </p>
 </footer>
 
-<script>
-  function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
-  function closeNav()  { document.getElementById('navLinks').classList.remove('open'); }
-
-  function toggleAngle(n) {
-    const more = document.getElementById('angle-more-' + n);
-    const btn  = document.getElementById('angle-btn-' + n);
-    const open = more.classList.toggle('open');
-    btn.textContent = open ? 'Show less ↑' : 'Show more ↓';
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.style.borderBottomColor = window.scrollY > 50 ? 'var(--border)' : 'transparent';
-  }, { passive: true });
-</script>
 </body>
 </html>

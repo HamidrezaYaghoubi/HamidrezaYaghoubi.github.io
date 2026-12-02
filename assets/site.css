@@ -1,0 +1,424 @@
+/* Hamidreza Yaghoubi: one stylesheet for every page.
+   1 Tokens  2 Base  3 Header and footer  4 Home  5 Blog  6 Narrow screens  7 Motion and print */
+
+/* 1 Tokens ------------------------------------------------------------ */
+
+:root {
+  --bg: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --control: #d2d2d7;
+  --hair: #e8e8ed;
+  --link: #0066cc;
+  --hover: #f5f5f7;
+  color-scheme: only light;
+
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --content: 1040px;
+  --gutter: 32px;
+  --measure: 640px;
+  --section: 88px;
+}
+
+/* 2 Base -------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: 32px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.55 var(--sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p, ul, dl, dd, pre { margin: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+strong { font-weight: 600; }
+
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: .2em;
+  transition: color .15s, background-color .15s, text-decoration-color .15s;
+}
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Small text: dates, venue rows, meta lines. */
+.meta {
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titles that link: text colour at rest, link colour on hover. */
+.title a { color: var(--text); }
+.title a:hover { color: var(--link); }
+
+.wrap {
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* 3 Header and footer ------------------------------------------------- */
+
+.site-head .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  min-height: 64px;
+  padding-block: 12px;
+}
+.brand {
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  text-decoration: none;
+}
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.site-nav a {
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }
+
+.site-foot { margin-top: var(--section); }
+.site-foot p {
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--hair);
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.site-foot a { color: inherit; }
+
+/* 4 Home -------------------------------------------------------------- */
+
+.section { margin-top: var(--section); }
+.section > h2 {
+  margin-bottom: 24px;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+/* Hero: photo and profile buttons on the left, name and intro on the right. */
+.hero {
+  display: grid;
+  grid-template-columns: 176px 48px minmax(0, 1fr);
+  align-items: start;
+  padding-top: 56px;
+}
+.hero-aside { grid-column: 1; }
+.hero-main { grid-column: 3; }
+
+.photo { display: block; }
+.photo img {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  justify-content: center;
+  gap: 6px 12px;
+  margin-top: 20px;
+}
+.profiles a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text);
+  font-size: .9375rem; /* "CV": at 13px its capitals read smaller than the 20px glyphs */
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+.profiles a:hover { background-color: var(--hover); }
+.profiles svg { width: 20px; height: 20px; fill: currentColor; }
+/* Optical sizing: the LinkedIn mark sits inside its box, the X mark fills its own. */
+.profiles a[aria-label="LinkedIn"] svg { width: 24px; height: 24px; }
+.profiles a[aria-label="X"] svg { width: 18px; height: 18px; }
+
+.hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.role { margin-top: 8px; color: var(--muted); }
+.statement {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.intro { margin-top: 16px; max-width: var(--measure); }
+
+/* Research: three terms, one sentence each. */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+.areas dt { font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+.areas dd { margin-top: 4px; line-height: 1.5; }
+
+/* Publications. */
+.pub {
+  display: grid;
+  grid-template-columns: 200px 24px minmax(0, 1fr); /* text starts at 224px, like the hero's */
+  align-items: start;
+}
+.pub + .pub { margin-top: 40px; }
+.pub img {
+  grid-column: 1;
+  width: 200px;
+  height: 133px;
+  object-fit: cover;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.pub-text { grid-column: 3; }
+.pub .title { font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty; }
+.authors, .summary {
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.authors { margin-top: 4px; }
+.authors strong { color: var(--text); }
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 4px;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.venue { font-weight: 600; }
+.summary { margin-top: 8px; }
+
+.pub-group {
+  margin-top: 40px;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.pending { margin-top: 12px; font-size: .9375rem; line-height: 1.5; }
+.pending li + li { margin-top: 8px; }
+.who { margin-left: 4px; color: var(--muted); white-space: nowrap; }
+.fine {
+  margin-top: 24px;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.more { margin-top: 8px; font-size: .875rem; line-height: 1.4; }
+
+/* Industry: the role, a grey line about the company, then a term and a short paragraph per project. */
+/* Title on the left, dates on the right edge; on a narrow screen the dates wrap under the title. */
+.job { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 24px; }
+.job .when { font-size: .9375rem; color: var(--muted); }
+.job-note { margin-top: 2px; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.work {
+  display: grid;
+  grid-template-columns: 200px 24px minmax(0, 1fr); /* same columns as a publication row */
+  align-items: baseline;
+  row-gap: 20px;
+  margin-top: 24px;
+}
+.work > div { display: contents; }
+.work dt { grid-column: 1; padding-right: 16px; font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+/* 15px like the publication summaries, so this section is not louder than the papers. */
+.work dd { grid-column: 3; font-size: .9375rem; line-height: 1.6; }
+
+/* Ledger rows, shared by Honors and Service: a date, then one line. */
+.ledger { font-size: .9375rem; line-height: 1.5; }
+.ledger li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: baseline;
+}
+.ledger li + li { margin-top: 10px; }
+.ledger .who { margin-left: 8px; }
+.ledger + .more { margin-top: 20px; }
+
+/* Tabular figures on the dates only: in Inter they also widen hyphens. */
+.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* 5 Blog -------------------------------------------------------------- */
+
+.page { max-width: var(--measure); padding-top: 56px; }
+.page h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.page .meta + h1 { margin-top: 8px; }
+.back { font-size: .875rem; line-height: 1.4; }
+.back + .meta { margin-top: 24px; }
+.standfirst {
+  margin-top: 16px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.post-list { margin-top: 48px; }
+.post-list article + article { margin-top: 32px; }
+.post-list .title { font-size: 1.25rem; line-height: 1.35; }
+.post-list .meta { margin-top: 4px; }
+.post-list .meta + p {
+  margin-top: 8px;
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.prose { margin-top: 48px; line-height: 1.65; }
+.prose > * + * { margin-top: 1em; }
+.prose h2 {
+  margin-top: 40px;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.prose h3 { margin-top: 32px; font-size: 1.0625rem; line-height: 1.4; }
+.prose h2 + p, .prose h3 + p { margin-top: 12px; }
+.prose ul { padding-left: 1.25em; list-style: disc; }
+.prose li + li { margin-top: .5em; }
+.prose li::marker { color: var(--muted); }
+.prose .post-note {
+  margin-top: 40px;
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+code { font-family: var(--mono); font-size: .88em; }
+:not(pre) > code {
+  padding: .1em .3em;
+  border-radius: 4px;
+  background: var(--hover);
+}
+pre {
+  padding: 16px 20px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--hover);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+pre code { font-size: inherit; }
+
+.article-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 48px;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+
+/* 6 Narrow screens ---------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .areas { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 599.98px) {
+  .wrap { --gutter: 20px; }
+  .site-head .wrap { column-gap: 16px; }
+  .site-nav ul { column-gap: 16px; }
+  .page-home .brand { display: none; }
+  .page-home .site-nav { margin-left: auto; }
+
+  .section { margin-top: 64px; }
+  .section > h2 { font-size: 1.25rem; }
+  .site-foot { margin-top: 64px; }
+
+  .hero {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-areas:
+      "photo name"
+      "links links"
+      "role  role"
+      "stmt  stmt"
+      "intro intro";
+    column-gap: 16px;
+    align-items: center;
+    padding-top: 32px;
+  }
+  .hero-aside, .hero-main { display: contents; }
+  .photo { grid-area: photo; }
+  .photo img { width: 72px; height: 72px; }
+  .hero h1 { grid-area: name; font-size: 1.875rem; }
+  .profiles {
+    grid-area: links;
+    grid-template-columns: repeat(6, 40px);
+    justify-content: start;
+    gap: 8px;
+    margin: 16px 0 0 -10px;
+  }
+  .role { grid-area: role; margin-top: 12px; }
+  .statement { grid-area: stmt; margin-top: 16px; font-size: 1.25rem; }
+  .intro { grid-area: intro; }
+
+  .pub { display: block; }
+  .pub img { display: none; }
+
+  .work { display: block; }
+  .work > div { display: block; }
+  .work > div + div { margin-top: 20px; }
+  .work dd { margin-top: 4px; }
+  .ledger li { grid-template-columns: 72px minmax(0, 1fr); }
+  .ledger .who { margin-left: 0; } /* a role that wraps to its own line starts flush */
+
+  .page { padding-top: 32px; }
+}
+
+/* 7 Motion and print -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media print {
+  :root { --text: #000; --muted: #000; --link: #000; }
+  .site-nav { display: none; }
+  .pub, .ledger li, .work > div { break-inside: avoid; }
+  .site-foot { margin-top: 48px; }
+}
