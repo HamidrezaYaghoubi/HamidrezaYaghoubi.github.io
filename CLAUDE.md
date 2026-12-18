@@ -88,7 +88,13 @@ Papers are in `papers/` (not committed to git). Do not claim things about these 
 - No group annotations required; outperforms prior annotation-free methods, especially under high spuriosity
 - Authors: Mahdi Ghaznavi, Hesam Asadollahzadeh, Hamidreza Yaghoubi Araghi, Fahimeh Hosseini Noohdani, Mohammad Hossein Rohban, Mahdieh Soleymani Baghshah
 
-**Under review** (no PDFs here; facts from the CV only, so keep the site copy to what the titles say)
-- "ACTIV: Reducing Spatiotemporal Hallucinations in Video Language Models through Token Interventions": training-free contrastive decoding that reduces spatial and temporal hallucinations in video-language models. Authors: H. Yaghoubi, P. Pilevar, R. Gupta, M. C. Lin
+**ACTIV** (ICLR 2027, accepted; the user said so on 17 Dec 2026) — `ICLR_2027-Spatio-Temporal_Hallucination_Revision.pdf` (the revised submission)
+- Full title: "ACTIV: Reducing Spatiotemporal Hallucinations in Video Language Models through Token Interventions"
+- Training-free contrastive decoding: builds spatial and temporal negatives by averaging the already-computed visual tokens across locations or time, so it needs only one video encoding pass; weights the two contrasts by Jensen–Shannon divergence of the predictions
+- Also introduces the Video Evidence Margin (VEM), which checks whether the real visual features make an answer more probable than random replacements
+- Evaluated on VidHalluc, VideoHallucer and EventHallusion with Qwen2.5-VL-7B, LLaVA-OneVision-7B and LLaVA-Video-7B; best training-free average on each model. On LLaVA-Video-7B: +3.87 VidHalluc and +5.38 EventHallusion over the unmodified model, and about 22–26% lower estimated latency than the authors' implementation of SEASON
+- Authors (from the CV): H. Yaghoubi, P. Pilevar, R. Gupta, M. C. Lin. No paper or code link yet; the site says "Paper and code coming soon". When links exist, link the title and replace that line with Paper and Code links.
+
+**Under review** (no PDF here; facts from the CV only, so keep the site copy to what the title says)
 - "ShareSpan: Data-Driven Level Allocation for Low-Bit Post-GELU Quantization in Transformers": post-training quantization for vision transformers. Authors: H. Yaghoubi, P. Pilevar, Y. Chen, A. Bali, A. Bawa, M. C. Lin
-- Both venues are double-blind, and the user asked (25 Nov 2026) to keep the titles off the site: the "Under review" list shows one untitled description line per paper, with no title, acronym, author list or venue. Do not add those, or a News item, until a paper is accepted.
+- The venue is double-blind, and the user asked (25 Nov 2026) to keep under-review titles off the site: the "Under review" list shows one untitled description line per paper, with no title, acronym, author list or venue. Do not add those, or a News item, until the paper is accepted.
